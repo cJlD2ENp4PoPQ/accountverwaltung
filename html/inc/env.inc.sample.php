@@ -55,4 +55,9 @@ $GLOBALS['env_databaseKey']['sde']['database']=env_cfg('ENV_DATABASEKEY_SDE_DATA
 $GLOBALS['env_databaseKey']['sde']['user']=env_cfg('ENV_DATABASEKEY_SDE_USER','');
 $GLOBALS['env_databaseKey']['sde']['password']=env_cfg('ENV_DATABASEKEY_SDE_PASSWORD','');
 
+$GLOBALS['env_databaseKey']['rde']['host']=env_cfg('ENV_DATABASEKEY_RDE_HOST','');
+$GLOBALS['env_databaseKey']['rde']['database']=env_cfg('ENV_DATABASEKEY_RDE_DATABASE','');
+$GLOBALS['env_databaseKey']['rde']['user']=env_cfg('ENV_DATABASEKEY_RDE_USER','');
+$GLOBALS['env_databaseKey']['rde']['password']=env_cfg('ENV_DATABASEKEY_RDE_PASSWORD','');
+
 ?>
