@@ -62,6 +62,12 @@ Beide Compose-Projekte müssen dasselbe externe Netzwerk `app-network` verwenden
 
 Die Anwendung ist anschließend unter <http://localhost:9080> erreichbar.
 
+## Öffentlicher Zugriff (Reverse Proxy / SSL)
+
+> **Hinweis:** Ein Loadbalancer bzw. Reverse Proxy für den öffentlichen Zugriff mit SSL-Terminierung ist **nicht** Teil dieses Setups und muss separat eingerichtet werden. Der Web-Container spricht nur unverschlüsseltes HTTP.
+
+Der Port `9080` ist an alle Interfaces des Hosts gebunden und damit ohne Proxy direkt erreichbar. Bei öffentlichem Betrieb sollte er per Firewall oder Proxy abgesichert werden. Der Proxy leitet auf `login_php_app:80` (im Netzwerk `app-network`) bzw. auf Port `9080` des Hosts weiter.
+
 ## Neuen Server integrieren
 
 Ein Spielserver besteht aus einem Eintrag in `html/inc/serverdata.inc.php`, einem DB-Zugang in `html/inc/env.inc.php` und den passenden Variablen in `docker/.web.env`. Der Server selbst und seine Datenbank kommen aus dem Repository `de_2.0` und müssen im Netzwerk `app-network` erreichbar sein. Auf dem Spielserver muss `rpc.php` erreichbar sein und denselben `ENV_RPC_AUTHCODE` verwenden.
