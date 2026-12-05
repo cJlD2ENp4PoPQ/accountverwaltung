@@ -19,6 +19,10 @@ RUN chmod 0644 /etc/cron.d/php-cron \
     && crontab /etc/cron.d/php-cron \
     && touch /var/log/cron_login.log
 
+RUN ln -snf /usr/share/zoneinfo/Europe/Berlin /etc/localtime \
+    && echo "Europe/Berlin" > /etc/timezone \
+    && echo "date.timezone = Europe/Berlin" > /usr/local/etc/php/conf.d/timezone.ini
+
 # Copy and set entrypoint script
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
