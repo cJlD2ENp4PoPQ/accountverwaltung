@@ -5,3 +5,5 @@ html/ourdetool/.ht_csrf_secret
 loginsystem.code-workspace
 .web.env
 .env
+.htaccess
+.idea
