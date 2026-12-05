@@ -43,7 +43,7 @@ Beide Compose-Projekte müssen dasselbe externe Netzwerk `app-network` verwenden
 
 ## Setup
 
-1. Gemeinsames Netzwerk anlegen (einmalig):
+1. Gemeinsames Netzwerk anlegen, falls es nicht schon bei der Serveranlage geschehen (einmalig):
 
    ```bash
    docker network create app-network
@@ -66,7 +66,21 @@ Die Anwendung ist anschließend unter <http://localhost:9080> erreichbar.
 
 > **Hinweis:** Ein Loadbalancer bzw. Reverse Proxy für den öffentlichen Zugriff mit SSL-Terminierung ist **nicht** Teil dieses Setups und muss separat eingerichtet werden. Der Web-Container spricht nur unverschlüsseltes HTTP.
 
-Der Port `9080` ist an alle Interfaces des Hosts gebunden und damit ohne Proxy direkt erreichbar. Bei öffentlichem Betrieb sollte er per Firewall oder Proxy abgesichert werden. Der Proxy leitet auf `login_php_app:80` (im Netzwerk `app-network`) bzw. auf Port `9080` des Hosts weiter.
+Bei öffentlichem Betrieb muss ein Loadbalancer bzw. Reverse Proxy mit SSL Terminierung eingerichtet werden auf `http://localhost:9080`.
+
+z.B. Apache 2
+
+```
+<VirtualHost *:443>
+    ServerName login.die-ewigen.com
+    ProxyPreserveHost On
+    ProxyPass / http://localhost:9080/
+    ProxyPassReverse / http://localhost:9080/
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/certs/ssl-cert-snakeoil.pem
+    SSLCertificateKeyFile /etc/ssl/private/ssl-cert-snakeoil.key
+</VirtualHost>
+```
 
 ## Neuen Server integrieren
 
@@ -178,6 +192,10 @@ Der Entrypoint schreibt die Container-Umgebung nach `/etc/container.env`, damit 
 cd docker
 docker compose logs -f web      # Logs ansehen
 docker compose restart web      # Web-Container neu starten
-docker compose up -d --build    # Nach Änderungen am Dockerfile neu bauen
-docker compose down             # Stoppen (Volumes bleiben erhalten)
+docker compose up -d --build    # Container neu bauen und starten, aktualisiert mariadb-Image und php-Image, Datenbank bleibt erhalten
+docker compose down             # Datenbank und Webserver stoppen, Daten bleiben erhalten
+docker exec -it login_php_app bash  # Shell im Web-Container öffnen
+docker exec -it login_database_server mariadb -u root -p<DB_ROOT_PASSWORD> <DB_NAME>  # MySQL/MariaDB-Shell im DB-Container öffnen
+
+#docker compose down -v          # Datenbank und Webserver stoppen, Daten löschen (wipe)
 ```
