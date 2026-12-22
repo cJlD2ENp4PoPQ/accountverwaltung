@@ -12,7 +12,8 @@ services:
     volumes:
       - ../html:/var/www/html
       - ../cron:/var/cron
-      - /var/log/login/:/var/log
+      - /var/log/login/:/var/log/de
+      - /var/log/login_cron/:/var/log/cron
     env_file:
       - .web.env
     environment:
