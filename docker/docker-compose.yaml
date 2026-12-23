@@ -14,13 +14,12 @@ services:
       - ../cron:/var/cron
       - /var/log/login/:/var/log/de
       - /var/log/login_cron/:/var/log/cron
-      - /opt/de_det_tool:/etc/apache2/de
+      - /opt/de_det_tool:/etc/nginx/de
       - ./custom-php.ini:/usr/local/etc/php/conf.d/custom-php.ini
     env_file:
       - .web.env
     environment:
       - TZ=Europe/Berlin
-      - APACHE_DOCUMENT_ROOT=/var/www/html
     networks:
       - app-network
     depends_on:

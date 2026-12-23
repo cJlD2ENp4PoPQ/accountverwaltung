@@ -1,13 +1,13 @@
 -# Accountverwaltung
 
-Account- und Loginsystem (PHP 8.4 + Apache) mit zwei MariaDB-Datenbanken und Cron-Jobs, betrieben über Docker Compose.
+Account- und Loginsystem (PHP 8.4 + nginx/PHP-FPM) mit zwei MariaDB-Datenbanken und Cron-Jobs, betrieben über Docker Compose.
 
 ## Struktur
 
 | Ordner      | Inhalt                                                      |
 |-------------|-------------------------------------------------------------|
 | `html/`     | Webanwendung (Document Root im Container)                   |
-| `docker/`   | `Dockerfile`, `docker-compose.yaml`, Entrypoint, Crontab, Env-Samples |
+| `docker/`   | `Dockerfile`, `docker-compose.yaml`, nginx-Konfiguration, Entrypoint, Crontab, Env-Samples |
 | `cron/`     | Cron-Skripte (`lscron.sh`, `lscron.php`)                    |
 | `database/` | SQL-Schemata und Updates                                    |
 
@@ -161,7 +161,7 @@ Die auskommentierten Alt-Server weiter unten in `serverdata.inc.php` nutzen noch
 
 | Service            | Container               | Port                | Beschreibung                  |
 |--------------------|-------------------------|---------------------|-------------------------------|
-| `web`              | `login_php_app`         | `9080`              | PHP 8.4 + Apache + Cron       |
+| `web`              | `login_php_app`         | `9080`              | nginx + PHP-FPM 8.4 + Cron    |
 | `mariadb`          | `login_database_server` | `127.0.0.1:3308`    | Login-System-Datenbank        |
 | `mariadb-logging`  | `loggin_database_server`| `127.0.0.1:3307`    | Logging-Datenbank             |
 

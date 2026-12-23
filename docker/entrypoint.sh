@@ -8,5 +8,10 @@ chmod 600 /etc/container.env
 # Start the cron service
 service cron start
 
-# Run the original Apache foreground command provided by the PHP image
-apache2-foreground
+# Start nginx in the background, then run PHP-FPM as the foreground process
+# (the php-fpm image runs PHP-FPM in the foreground by default)
+
+nginx -t || exit 1
+nginx
+
+exec php-fpm

@@ -1,16 +1,19 @@
-FROM php:8.4-apache
+FROM php:8.4-fpm
 
-# Install system dependencies, MySQL extensions, and cron
+# Install system dependencies, MySQL extensions, nginx and cron
 RUN apt-get update && apt-get install -y \
     libpng-dev \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
+    nginx \
     cron \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j$(nproc) gd pdo_mysql mysqli
 
-# Enable Apache modules
-RUN a2enmod rewrite
+# Copy nginx configuration
+COPY nginx.conf /etc/nginx/sites-available/default
+COPY php-fastcgi.conf /etc/nginx/php-fastcgi.conf
+RUN nginx -t
 
 # Copy cron configuration
 COPY crontab /etc/cron.d/php-cron
