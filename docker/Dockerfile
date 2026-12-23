@@ -13,6 +13,7 @@ RUN apt-get update && apt-get install -y \
 # Copy nginx configuration
 COPY nginx.conf /etc/nginx/sites-available/default
 COPY php-fastcgi.conf /etc/nginx/php-fastcgi.conf
+COPY error.html /usr/share/nginx/errors/error.html
 RUN nginx -t
 
 # Copy cron configuration
