@@ -14,7 +14,6 @@ services:
       - ../cron:/var/cron
       - /var/log/login/:/var/log/de
       - /var/log/login_cron/:/var/log/cron
-      - /opt/de_det_tool:/etc/nginx/de
       - ./custom-php.ini:/usr/local/etc/php/conf.d/custom-php.ini
     env_file:
       - .web.env
@@ -45,7 +44,7 @@ services:
 
   mariadb-logging:
     image: mariadb:13-resolute
-    container_name: loggin_database_server
+    container_name: logging_database_server
     restart: unless-stopped
     networks:
       - app-network

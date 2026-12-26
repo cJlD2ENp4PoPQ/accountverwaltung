@@ -10,6 +10,7 @@ Account- und Loginsystem (PHP 8.4 + nginx/PHP-FPM) mit zwei MariaDB-Datenbanken 
 | `docker/`   | `Dockerfile`, `docker-compose.yaml`, nginx-Konfiguration, Entrypoint, Crontab, Env-Samples |
 | `cron/`     | Cron-Skripte (`lscron.sh`, `lscron.php`)                    |
 | `database/` | SQL-Schemata und Updates                                    |
+| `admin-hub/` | zentrales Admintool (eigenes Compose-Setup) für Accountverwaltung und alle Spielserver |
 
 ## Voraussetzungen
 
@@ -157,13 +158,17 @@ Dieselben Schritte mit eigenem Schlüssel, z. B. `NEU` / `neu`:
 
 Die auskommentierten Alt-Server weiter unten in `serverdata.inc.php` nutzen noch das alte Schema mit `database` statt `databasekey` und taugen nicht als Vorlage.
 
+## Admintool
+
+Das Admintool (früher `ourdetool` in dieser Anwendung und in `de_2.0`) läuft zentral im eigenen Compose-Setup `admin-hub/`. Es ist eigenständig, enthält also keinen Code von Spielservern und greift nur auf die Datenbanken zu. Die Startseite führt zur Administration der Accountverwaltung oder eines Spielservers (SDE, XDE, RDE). Einrichtung und Konfiguration: siehe `admin-hub/README.md`. Weder diese Anwendung noch die Spielserver liefern ein Admintool aus.
+
 ## Services
 
 | Service            | Container               | Port                | Beschreibung                  |
 |--------------------|-------------------------|---------------------|-------------------------------|
 | `web`              | `login_php_app`         | `9080`              | nginx + PHP-FPM 8.4 + Cron    |
 | `mariadb`          | `login_database_server` | `127.0.0.1:3308`    | Login-System-Datenbank        |
-| `mariadb-logging`  | `loggin_database_server`| `127.0.0.1:3307`    | Logging-Datenbank             |
+| `mariadb-logging`  | `logging_database_server`| `127.0.0.1:3307`    | Logging-Datenbank             |
 
 Persistente Daten liegen in den Volumes `mariadb_data` und `mariadb_logging_data`. Der Web-Container bindet `html/` und `cron/` per Volume ein, Code-Änderungen sind also sofort aktiv.
 

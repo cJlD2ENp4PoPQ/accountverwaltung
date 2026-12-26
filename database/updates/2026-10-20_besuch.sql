@@ -1,5 +1,5 @@
 -- Besucherzählung der Hauptdomain und des Registrierungswegs: besuch_zaehlen() in functions.php,
--- Zählpixel besuch.php, Auswertung ourdetool/besucher.php. In der Datenbank der Accountverwaltung einspielen.
+-- Zählpixel besuch.php, Auswertung im Admin-Hub (accounts/besucher.php). In der Datenbank der Accountverwaltung einspielen.
 CREATE TABLE `ls_besuch` (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
   `zeit` datetime NOT NULL,

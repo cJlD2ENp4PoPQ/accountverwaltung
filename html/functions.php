@@ -114,7 +114,7 @@ function utf8_decode_fix($string)
  * Besucherkennung aus Tag, IP und Browser, verschlüsselt mit dem RPC-Authcode. Sie wechselt täglich und lässt
  * sich nicht zur IP zurückrechnen. Browser mit Login-Cookie (cuser) gelten als bekannte Spieler, Crawler und
  * Linkvorschauen werden nicht gezählt. Die Hauptdomain meldet ihre Aufrufe über besuch.php,
- * die Auswertung steht im Admintool unter ourdetool/besucher.php.
+ * die Auswertung steht im Admin-Hub (admin-hub/app/accounts/besucher.php).
  */
 function besuch_zaehlen(string $seite, string $quelle = '', string $kampagne = '', string $detail = ''): void
 {

@@ -1,0 +1,25 @@
+# Admin-Hub: zentrales Admintool für Accountverwaltung und alle Spielserver.
+# Eigenständig: kein Code aus de_2.0 oder accountverwaltung/html, nur Datenbankzugriff über app-network.
+services:
+  admin:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    container_name: admin_hub
+    restart: always
+    ports:
+      - "127.0.0.1:${ADMIN_HUB_PORT:-9090}:80"
+    env_file:
+      - .env
+    environment:
+      - TZ=Europe/Berlin
+    volumes:
+      - ./app:/var/www/admin/app:ro
+      - ./data:/data
+      - ./docker/custom-php.ini:/usr/local/etc/php/conf.d/custom-php.ini:ro
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    external: true
